@@ -18,13 +18,17 @@ from pathlib import Path
 
 ENV = Path(__file__).resolve().parent.parent / "secrets" / ".env"
 PORT = 53682
-REDIRECT = f"http://localhost:{PORT}/"
+# Опубликованное приложение Meta принимает только HTTPS-адрес возврата: служебная
+# страница на GitHub Pages пересылает код входа локальному скрипту на этот порт.
+REDIRECT = "https://rexpopuli10-arch.github.io/kh-content-studio/oauth.html"
 GRAPH = "https://graph.facebook.com/v21.0"
 SCOPES = [
     "pages_show_list", "pages_read_engagement", "pages_manage_posts",
     "pages_read_user_content", "pages_manage_engagement", "read_insights",
     "instagram_basic", "instagram_content_publish", "instagram_manage_comments",
     "instagram_manage_insights", "business_management",
+    # удаление своих публикаций, личные сообщения, подписка страницы на события
+    "instagram_manage_contents", "instagram_manage_messages", "pages_manage_metadata",
 ]
 
 
