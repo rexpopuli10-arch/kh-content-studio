@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>KH Content Studio — sign-in relay</title>
+</head>
+<body>
+<p id="m">Returning to the local sign-in helper…</p>
+<script>
+// Meta accepts only HTTPS redirect addresses for a published app.
+// This page hands the one-time sign-in code to the helper script
+// running on the owner's own computer. Nothing is stored or sent elsewhere.
+var q = location.search;
+if (q.indexOf('code=') > -1 || q.indexOf('error') > -1) {
+  location.replace('http://localhost:53682/' + q);
+} else {
+  document.getElementById('m').textContent = 'Nothing to do here.';
+}
+</script>
+</body>
+</html>
